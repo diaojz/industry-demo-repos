@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zykj.lis.mapper.TestResultMapper">
+
+    <resultMap id="itemMap" type="com.zykj.lis.domain.TestItem">
+        <id column="id" property="id"/>
+        <result column="item_code" property="itemCode"/>
+        <result column="loinc" property="loinc"/>
+        <result column="item_name" property="itemName"/>
+        <result column="unit" property="unit"/>
+        <result column="ref_low" property="refLow"/>
+        <result column="ref_high" property="refHigh"/>
+        <result column="panic_low" property="panicLow"/>
+        <result column="panic_high" property="panicHigh"/>
+    </resultMap>
+
+    <resultMap id="resultMap" type="com.zykj.lis.domain.TestResult">
+        <id column="id" property="id"/>
+        <result column="barcode" property="barcode"/>
+        <result column="item_code" property="itemCode"/>
+        <result column="result_value" property="resultValue"/>
+        <result column="abnormal_flag" property="abnormalFlag"/>
+        <result column="panic" property="panic"/>
+        <result column="instrument_no" property="instrumentNo"/>
+        <result column="resulted_at" property="resultedAt"/>
+        <result column="verified_by" property="verifiedBy"/>
+    </resultMap>
+
+    <select id="selectItemByCode" resultMap="itemMap">
+        select * from lis_test_item where item_code = #{itemCode}
+    </select>
+
+    <select id="selectByBarcode" resultMap="resultMap">
+        select * from lis_test_result where barcode = #{barcode} order by resulted_at desc
+    </select>
+
+    <insert id="insert" parameterType="com.zykj.lis.domain.TestResult" useGeneratedKeys="true" keyProperty="id">
+        insert into lis_test_result
+            (barcode, item_code, result_value, abnormal_flag, panic, instrument_no, resulted_at)
+        values
+            (#{barcode}, #{itemCode}, #{resultValue}, #{abnormalFlag}, #{panic}, #{instrumentNo}, now())
+    </insert>
+
+    <update id="verify">
+        update lis_test_result set verified_by = #{verifiedBy} where id = #{id}
+    </update>
+
+</mapper>

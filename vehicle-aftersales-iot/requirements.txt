@@ -1,0 +1,5 @@
+# 核心链路仅依赖标准库（sqlite3 / http / logging），无需额外安装。
+# 生产环境扩展项（接入真实 MQTT / Web 框架时启用）：
+# paho-mqtt==2.1.0
+# fastapi==0.111.0
+# uvicorn==0.30.0

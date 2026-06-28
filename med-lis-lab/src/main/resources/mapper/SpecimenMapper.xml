@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zykj.lis.mapper.SpecimenMapper">
+
+    <resultMap id="specimenMap" type="com.zykj.lis.domain.Specimen">
+        <id column="id" property="id"/>
+        <result column="barcode" property="barcode"/>
+        <result column="visit_no" property="visitNo"/>
+        <result column="patient_name" property="patientName"/>
+        <result column="specimen_type" property="specimenType"/>
+        <result column="status" property="status"/>
+        <result column="collected_at" property="collectedAt"/>
+        <result column="received_at" property="receivedAt"/>
+    </resultMap>
+
+    <select id="selectByBarcode" resultMap="specimenMap">
+        select * from lis_specimen where barcode = #{barcode}
+    </select>
+
+    <!-- 签收台检索：就诊号 / 患者姓名 / 条码 任意命中 -->
+    <select id="search" resultMap="specimenMap">
+        select * from lis_specimen
+        where visit_no like '%${keyword}%'
+           or patient_name like '%${keyword}%'
+           or barcode like '%${keyword}%'
+        order by collected_at desc
+        limit 100
+    </select>
+
+    <insert id="insert" parameterType="com.zykj.lis.domain.Specimen" useGeneratedKeys="true" keyProperty="id">
+        insert into lis_specimen
+            (barcode, visit_no, patient_name, specimen_type, status, collected_at)
+        values
+            (#{barcode}, #{visitNo}, #{patientName}, #{specimenType}, #{status}, #{collectedAt})
+    </insert>
+
+    <update id="updateStatus">
+        update lis_specimen set status = #{status},
+            received_at = case when #{status} = 'RECEIVED' then now() else received_at end
+        where barcode = #{barcode}
+    </update>
+
+</mapper>

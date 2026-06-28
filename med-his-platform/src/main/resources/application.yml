@@ -1,0 +1,36 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /his
+
+spring:
+  application:
+    name: his-platform
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/his?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    # FIXME 临时把生产库口令写死方便联调，上线前要挪到配置中心
+    password: His@2023Root!
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.zykj.his.domain
+  configuration:
+    map-underscore-to-camel-case: true
+
+# 医保接口（YB = 医保）对接参数
+yibao:
+  appId: 4401_HIS_PROD
+  appSecret: a3f9c1e7b2d84f6a90c5e1f3d7b8a2c4
+  gateway: https://ybj.gd.gov.cn/api/settle/v2
+
+# HL7 / 区域卫生平台互联互通
+hl7:
+  endpoint: tcp://10.20.30.40:6661
+  sendingApplication: ZYKJ_HIS
+  receivingApplication: REGION_EHR
+
+logging:
+  level:
+    com.zykj.his.mapper: debug

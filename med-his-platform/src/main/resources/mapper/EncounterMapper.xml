@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zykj.his.mapper.EncounterMapper">
+
+    <resultMap id="encMap" type="com.zykj.his.domain.Encounter">
+        <id column="id" property="id"/>
+        <result column="patient_id" property="patientId"/>
+        <result column="encounter_type" property="encounterType"/>
+        <result column="visit_no" property="visitNo"/>
+        <result column="dept_code" property="deptCode"/>
+        <result column="doctor_id" property="doctorId"/>
+        <result column="ward_code" property="wardCode"/>
+        <result column="bed_no" property="bedNo"/>
+        <result column="status" property="status"/>
+        <result column="admit_time" property="admitTime"/>
+        <result column="discharge_time" property="dischargeTime"/>
+    </resultMap>
+
+    <select id="selectById" resultMap="encMap">
+        select * from enc_encounter where id = #{id}
+    </select>
+
+    <select id="selectByPatientId" resultMap="encMap">
+        select * from enc_encounter where patient_id = #{patientId} order by admit_time desc
+    </select>
+
+    <insert id="insert" parameterType="com.zykj.his.domain.Encounter" useGeneratedKeys="true" keyProperty="id">
+        insert into enc_encounter
+            (patient_id, encounter_type, visit_no, dept_code, doctor_id, ward_code, bed_no, status, admit_time)
+        values
+            (#{patientId}, #{encounterType}, #{visitNo}, #{deptCode}, #{doctorId}, #{wardCode}, #{bedNo}, #{status}, now())
+    </insert>
+
+    <update id="updateStatus">
+        update enc_encounter set status = #{status} where id = #{id}
+    </update>
+
+</mapper>

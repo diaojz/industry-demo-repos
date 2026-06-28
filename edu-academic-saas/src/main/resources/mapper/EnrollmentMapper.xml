@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.eduhub.academic.mapper.EnrollmentMapper">
+
+    <resultMap id="enrollMap" type="com.eduhub.academic.domain.Enrollment">
+        <id column="id" property="id"/>
+        <result column="tenant_id" property="tenantId"/>
+        <result column="student_id" property="studentId"/>
+        <result column="offering_id" property="offeringId"/>
+        <result column="status" property="status"/>
+        <result column="score" property="score"/>
+        <result column="grade_point" property="gradePoint"/>
+        <result column="selected_at" property="selectedAt"/>
+    </resultMap>
+
+    <select id="selectById" resultMap="enrollMap">
+        select * from edu_enrollment where id = #{id}
+    </select>
+
+    <select id="listByStudent" resultMap="enrollMap">
+        select * from edu_enrollment where student_id = #{studentId} order by selected_at desc
+    </select>
+
+    <select id="countByStudentAndOffering" resultType="int">
+        select count(*) from edu_enrollment
+        where student_id = #{studentId} and offering_id = #{offeringId}
+          and status != 'DROPPED'
+    </select>
+
+    <insert id="insert" parameterType="com.eduhub.academic.domain.Enrollment" useGeneratedKeys="true" keyProperty="id">
+        insert into edu_enrollment
+            (tenant_id, student_id, offering_id, status, selected_at)
+        values
+            (#{tenantId}, #{studentId}, #{offeringId}, #{status}, now())
+    </insert>
+
+    <update id="updateScore">
+        update edu_enrollment
+        set score = #{score}, grade_point = #{gradePoint}, status = 'GRADED'
+        where id = #{id}
+    </update>
+
+</mapper>

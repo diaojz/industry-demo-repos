@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.eduhub.academic.mapper.OfferingMapper">
+
+    <resultMap id="offeringMap" type="com.eduhub.academic.domain.CourseOffering">
+        <id column="id" property="id"/>
+        <result column="tenant_id" property="tenantId"/>
+        <result column="course_id" property="courseId"/>
+        <result column="term" property="term"/>
+        <result column="teacher_id" property="teacherId"/>
+        <result column="schedule_slot" property="scheduleSlot"/>
+        <result column="classroom" property="classroom"/>
+        <result column="capacity" property="capacity"/>
+        <result column="enrolled" property="enrolled"/>
+        <result column="status" property="status"/>
+    </resultMap>
+
+    <select id="selectById" resultMap="offeringMap">
+        select * from edu_offering where id = #{id}
+    </select>
+
+    <!-- 选课中心：按学期与课程名关键字检索 -->
+    <select id="search" resultMap="offeringMap">
+        select o.* from edu_offering o
+        join edu_course c on o.course_id = c.id
+        where o.term = #{term}
+          and c.course_name like '%${keyword}%'
+        order by o.id
+    </select>
+
+    <!-- 名额 +1：仅当未满才更新（数据库层面保证不超容） -->
+    <update id="incrEnrolledIfNotFull">
+        update edu_offering
+        set enrolled = enrolled + 1
+        where id = #{id} and enrolled &lt; capacity
+    </update>
+
+    <update id="decrEnrolled">
+        update edu_offering set enrolled = enrolled - 1 where id = #{id} and enrolled > 0
+    </update>
+
+</mapper>

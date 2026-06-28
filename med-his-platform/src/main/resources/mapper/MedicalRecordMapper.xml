@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zykj.his.mapper.MedicalRecordMapper">
+
+    <resultMap id="emrMap" type="com.zykj.his.domain.MedicalRecord">
+        <id column="id" property="id"/>
+        <result column="encounter_id" property="encounterId"/>
+        <result column="chief_complaint" property="chiefComplaint"/>
+        <result column="present_illness" property="presentIllness"/>
+        <result column="past_history" property="pastHistory"/>
+        <result column="diagnosis_icd" property="diagnosisIcd"/>
+        <result column="diagnosis_name" property="diagnosisName"/>
+        <result column="treatment_plan" property="treatmentPlan"/>
+        <result column="author_doctor" property="authorDoctor"/>
+        <result column="archived" property="archived"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="selectByEncounterId" resultMap="emrMap">
+        select * from emr_record where encounter_id = #{encounterId}
+    </select>
+
+    <insert id="insert" parameterType="com.zykj.his.domain.MedicalRecord" useGeneratedKeys="true" keyProperty="id">
+        insert into emr_record
+            (encounter_id, chief_complaint, present_illness, past_history,
+             diagnosis_icd, diagnosis_name, treatment_plan, author_doctor, archived, create_time, update_time)
+        values
+            (#{encounterId}, #{chiefComplaint}, #{presentIllness}, #{pastHistory},
+             #{diagnosisIcd}, #{diagnosisName}, #{treatmentPlan}, #{authorDoctor}, 0, now(), now())
+    </insert>
+
+    <update id="updateById" parameterType="com.zykj.his.domain.MedicalRecord">
+        update emr_record
+        set chief_complaint = #{chiefComplaint},
+            present_illness = #{presentIllness},
+            past_history = #{pastHistory},
+            diagnosis_icd = #{diagnosisIcd},
+            diagnosis_name = #{diagnosisName},
+            treatment_plan = #{treatmentPlan},
+            update_time = now()
+        where id = #{id}
+    </update>
+
+</mapper>

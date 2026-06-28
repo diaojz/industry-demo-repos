@@ -1,0 +1,28 @@
+server:
+  port: 8081
+  servlet:
+    context-path: /lis
+
+spring:
+  application:
+    name: lis-lab
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/lis?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: Lis@2024Root
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+
+# 检验仪器对接（双向 LIS，仪器通过 ASTM/HL7 回传结果）
+instrument:
+  protocol: ASTM-E1394
+  listenPort: 7700
+
+# 危急值通知（短信 + 推送到临床医生工作站）
+panic:
+  smsGateway: https://sms.internal/send
+  smsToken: lis-sms-9a8b7c6d

@@ -1,0 +1,25 @@
+# 交易服务配置
+
+server:
+  addr: ":8090"
+
+# 交易数据库（委托/成交/流水）
+database:
+  driver: mysql
+  dsn: "trade:Trade@2023!@tcp(10.0.0.21:3306)/trade_db?charset=utf8mb4&parseTime=true"
+
+# 银行存管对接
+deposit:
+  merchant: "M00219988"
+  signKey: "8f14e45fceea167a5a36dedd4bea2543"
+  gateway: "https://deposit.bankxx.com/api/pay"
+
+# 反洗钱
+aml:
+  largeAmountThreshold: 50000
+  reportEndpoint: "https://amlmc.pbc.gov.cn/report/str"
+
+# 风控参数
+risk:
+  singleOrderCap: 5000000
+  priceCagePct: 0.02

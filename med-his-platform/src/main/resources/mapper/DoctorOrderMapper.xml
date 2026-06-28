@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zykj.his.mapper.DoctorOrderMapper">
+
+    <resultMap id="orderMap" type="com.zykj.his.domain.DoctorOrder">
+        <id column="id" property="id"/>
+        <result column="encounter_id" property="encounterId"/>
+        <result column="order_category" property="orderCategory"/>
+        <result column="order_nature" property="orderNature"/>
+        <result column="item_code" property="itemCode"/>
+        <result column="item_name" property="itemName"/>
+        <result column="dosage" property="dosage"/>
+        <result column="dosage_unit" property="dosageUnit"/>
+        <result column="route" property="route"/>
+        <result column="frequency" property="frequency"/>
+        <result column="skin_test_flag" property="skinTestFlag"/>
+        <result column="ordering_doctor" property="orderingDoctor"/>
+        <result column="status" property="status"/>
+        <result column="order_time" property="orderTime"/>
+    </resultMap>
+
+    <select id="selectByEncounterId" resultMap="orderMap">
+        select * from cpoe_order where encounter_id = #{encounterId} order by order_time desc
+    </select>
+
+    <insert id="insert" parameterType="com.zykj.his.domain.DoctorOrder" useGeneratedKeys="true" keyProperty="id">
+        insert into cpoe_order
+            (encounter_id, order_category, order_nature, item_code, item_name,
+             dosage, dosage_unit, route, frequency, skin_test_flag, ordering_doctor, status, order_time)
+        values
+            (#{encounterId}, #{orderCategory}, #{orderNature}, #{itemCode}, #{itemName},
+             #{dosage}, #{dosageUnit}, #{route}, #{frequency}, #{skinTestFlag}, #{orderingDoctor}, #{status}, now())
+    </insert>
+
+    <update id="updateStatus">
+        update cpoe_order set status = #{status} where id = #{id}
+    </update>
+
+</mapper>

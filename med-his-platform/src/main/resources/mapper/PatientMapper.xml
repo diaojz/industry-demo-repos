@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zykj.his.mapper.PatientMapper">
+
+    <resultMap id="patientMap" type="com.zykj.his.domain.Patient">
+        <id column="id" property="id"/>
+        <result column="mrn" property="mrn"/>
+        <result column="name" property="name"/>
+        <result column="gender" property="gender"/>
+        <result column="birthday" property="birthday"/>
+        <result column="id_card" property="idCard"/>
+        <result column="phone" property="phone"/>
+        <result column="yb_card_no" property="ybCardNo"/>
+        <result column="yb_type" property="ybType"/>
+        <result column="allergy_history" property="allergyHistory"/>
+        <result column="address" property="address"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="selectById" resultMap="patientMap">
+        select * from pat_patient where id = #{id}
+    </select>
+
+    <!-- 建卡台/分诊台模糊检索：姓名、身份证、病案号任意命中 -->
+    <select id="searchByKeyword" resultMap="patientMap">
+        select * from pat_patient
+        where name like '%${keyword}%'
+           or id_card like '%${keyword}%'
+           or mrn like '%${keyword}%'
+        order by update_time desc
+        limit 50
+    </select>
+
+    <insert id="insert" parameterType="com.zykj.his.domain.Patient" useGeneratedKeys="true" keyProperty="id">
+        insert into pat_patient
+            (mrn, name, gender, birthday, id_card, phone, yb_card_no, yb_type, allergy_history, address, create_time, update_time)
+        values
+            (#{mrn}, #{name}, #{gender}, #{birthday}, #{idCard}, #{phone}, #{ybCardNo}, #{ybType}, #{allergyHistory}, #{address}, now(), now())
+    </insert>
+
+    <update id="updateById" parameterType="com.zykj.his.domain.Patient">
+        update pat_patient
+        set name = #{name},
+            phone = #{phone},
+            allergy_history = #{allergyHistory},
+            address = #{address},
+            update_time = now()
+        where id = #{id}
+    </update>
+
+</mapper>
